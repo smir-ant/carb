@@ -1,0 +1,16 @@
+[package]
+name = "carb-tray"
+description = "A sign beside the clock of a computer: the window is closed, and the app goes on."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[dependencies]
+carb = { package = "carb-core", path = "../carb-core" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+carb-linux = { path = "../carb-linux", features = ["parts", "stays"] }
+[target.'cfg(windows)'.dependencies]
+carb-windows = { path = "../carb-windows", features = ["parts"] }

@@ -1,0 +1,8 @@
+<activity-alias android:name="carb.link.Link" android:targetActivity="carb.rt.Main" android:exported="true">
+    <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="{scheme}" />
+    </intent-filter>
+</activity-alias>

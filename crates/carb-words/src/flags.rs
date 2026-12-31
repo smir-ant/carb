@@ -1,0 +1,55 @@
+//! Flags of countries, drawn simply: they are to be known by their colours at the size of a letter. Who names one carries that one.
+use carb::{Art, art};
+macro_rules! flags { ($(#[$of:meta])* pub static $all:ident: &[&Art]; $($(#[$is:meta])* pub static $name:ident: Art = art!($file:literal);)*) => { $($(#[$is])* pub static $name: Art = art!($file);)* $(#[$of])* pub static $all: &[&Art] = &[$(&$name),*]; } }
+flags! {
+    /** All of them. */ pub static ALL: &[&Art];
+    /** The Emirates */ pub static AE: Art = art!("../flags/ae.svg");
+    /** Armenia */ pub static AM: Art = art!("../flags/am.svg");
+    /** Azerbaijan */ pub static AZ: Art = art!("../flags/az.svg");
+    /** Bangladesh */ pub static BD: Art = art!("../flags/bd.svg");
+    /** Bulgaria */ pub static BG: Art = art!("../flags/bg.svg");
+    /** Brazil */ pub static BR: Art = art!("../flags/br.svg");
+    /** Belarus */ pub static BY: Art = art!("../flags/by.svg");
+    /** China */ pub static CN: Art = art!("../flags/cn.svg");
+    /** Czechia */ pub static CZ: Art = art!("../flags/cz.svg");
+    /** Germany */ pub static DE: Art = art!("../flags/de.svg");
+    /** Denmark */ pub static DK: Art = art!("../flags/dk.svg");
+    /** Estonia */ pub static EE: Art = art!("../flags/ee.svg");
+    /** Spain */ pub static ES: Art = art!("../flags/es.svg");
+    /** Finland */ pub static FI: Art = art!("../flags/fi.svg");
+    /** France */ pub static FR: Art = art!("../flags/fr.svg");
+    /** The United Kingdom */ pub static GB: Art = art!("../flags/gb.svg");
+    /** Georgia */ pub static GE: Art = art!("../flags/ge.svg");
+    /** Greece */ pub static GR: Art = art!("../flags/gr.svg");
+    /** Croatia */ pub static HR: Art = art!("../flags/hr.svg");
+    /** Hungary */ pub static HU: Art = art!("../flags/hu.svg");
+    /** Indonesia */ pub static ID: Art = art!("../flags/id.svg");
+    /** Israel */ pub static IL: Art = art!("../flags/il.svg");
+    /** India */ pub static IN: Art = art!("../flags/in.svg");
+    /** Iran */ pub static IR: Art = art!("../flags/ir.svg");
+    /** Italy */ pub static IT: Art = art!("../flags/it.svg");
+    /** Japan */ pub static JP: Art = art!("../flags/jp.svg");
+    /** Kyrgyzstan */ pub static KG: Art = art!("../flags/kg.svg");
+    /** Korea */ pub static KR: Art = art!("../flags/kr.svg");
+    /** Kazakhstan */ pub static KZ: Art = art!("../flags/kz.svg");
+    /** Lithuania */ pub static LT: Art = art!("../flags/lt.svg");
+    /** Latvia */ pub static LV: Art = art!("../flags/lv.svg");
+    /** Mongolia */ pub static MN: Art = art!("../flags/mn.svg");
+    /** The Netherlands */ pub static NL: Art = art!("../flags/nl.svg");
+    /** Norway */ pub static NO: Art = art!("../flags/no.svg");
+    /** Poland */ pub static PL: Art = art!("../flags/pl.svg");
+    /** Portugal */ pub static PT: Art = art!("../flags/pt.svg");
+    /** Romania */ pub static RO: Art = art!("../flags/ro.svg");
+    /** Serbia */ pub static RS: Art = art!("../flags/rs.svg");
+    /** Russia */ pub static RU: Art = art!("../flags/ru.svg");
+    /** Sweden */ pub static SE: Art = art!("../flags/se.svg");
+    /** Slovakia */ pub static SK: Art = art!("../flags/sk.svg");
+    /** Thailand */ pub static TH: Art = art!("../flags/th.svg");
+    /** Tajikistan */ pub static TJ: Art = art!("../flags/tj.svg");
+    /** Turkmenistan */ pub static TM: Art = art!("../flags/tm.svg");
+    /** Turkey */ pub static TR: Art = art!("../flags/tr.svg");
+    /** Ukraine */ pub static UA: Art = art!("../flags/ua.svg");
+    /** The United States */ pub static US: Art = art!("../flags/us.svg");
+    /** Uzbekistan */ pub static UZ: Art = art!("../flags/uz.svg");
+    /** Vietnam */ pub static VN: Art = art!("../flags/vn.svg");
+}

@@ -1,0 +1,22 @@
+[package]
+name = "carb-desk"
+description = "What a window on a desk is, whatever the system: its own buttons, what an event means, when there is something to draw."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[features]
+# The window over the whole screen (`carb-full`).
+full = []
+# The window small and over all others (`carb-corner`).
+corner = []
+
+[dependencies]
+carb = { package = "carb-core", path = "../carb-core" }
+carb-kernels = { path = "../carb-kernels" }
+carb-store = { path = "../carb-store", default-features = false }
+
+[dev-dependencies]
+carb-laws = { path = "../carb-laws" }

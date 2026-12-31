@@ -1,0 +1,2 @@
+[alias]
+carb = "run --quiet --package cargo-carb --"

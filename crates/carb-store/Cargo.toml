@@ -1,0 +1,16 @@
+[package]
+name = "carb-store"
+description = "What an app keeps between its runs: tables, and whatever is put into one is on the disk by itself."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[features]
+# An app that names this crate keeps something. The shells name it without that: they need `Start`, and a place for a file.
+default = ["keep"]
+keep = ["carb/keep"]
+
+[dependencies]
+carb = { package = "carb-core", path = "../carb-core" }

@@ -1,0 +1,22 @@
+[package]
+name = "carb-play"
+description = "Music and films, as the system plays them."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[dependencies]
+carb = { package = "carb-core", path = "../carb-core", features = ["shown"] }
+carb-awake = { path = "../carb-awake" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+carb-android = { path = "../carb-android" }
+[target.'cfg(target_os = "linux")'.dependencies]
+carb-linux = { path = "../carb-linux", features = ["parts"] }
+carb-sound = { path = "../carb-sound" }
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+carb-web = { path = "../carb-web" }
+[target.'cfg(windows)'.dependencies]
+carb-windows = { path = "../carb-windows", features = ["parts"] }

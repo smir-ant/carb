@@ -1,0 +1,12 @@
+[package]
+name = "carb-proof"
+description = "A shell without a screen, to compare pictures: the app as a bare ARM program that runs on any phone. Never ships."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[target.'cfg(target_os = "none")'.dependencies]
+carb = { package = "carb-core", path = "../carb-core", features = ["proof"] }
+carb-store = { path = "../carb-store", default-features = false }

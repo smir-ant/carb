@@ -1,0 +1,16 @@
+[package]
+name = "carb-widget"
+description = "A screen of the app on the home screen of a phone."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[dependencies]
+carb = { package = "carb-core", path = "../carb-core" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+carb = { package = "carb-core", path = "../carb-core", features = ["bare"] }
+carb-android = { path = "../carb-android" }
+carb-image = { path = "../carb-image" }

@@ -1,0 +1,35 @@
+# The core: screen, layout, comparison, lists, touch, motion, text, painting. Knows no system. An app names `carb`, which gives it on.
+[package]
+name = "carb-core"
+version.workspace = true
+description = "The core of `carb`, a small no_std UI: a screen is plain Rust functions, only what changed is painted, and an app that can panic does not link."
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+# Each by the word it is written with (`src/rare.rs`). What they are for says `carb`, where an app names them.
+[features]
+blur = []
+write = ["keys"]
+keys = []
+hands = []
+page = []
+menu = ["hands"]
+carry = ["hands"]
+zoom = ["hands"]
+spread = []
+own = []
+text_with = []
+along = []
+trace = []
+shown = []
+paper = []
+bare = []
+# It keeps something between its runs: `carb-store` names it, and an app names that.
+keep = []
+# `proof::play`: the app plays by itself, and its pictures are one number on every system.
+proof = ["carb-kernels/proof"]
+
+[dependencies]
+carb-kernels = { path = "../carb-kernels" }

@@ -1,0 +1,21 @@
+[package]
+name = "carb-laws"
+description = "What must hold for every app on carb, checked with random fingers. For tests only: std, never in an app."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[dependencies]
+carb = { package = "carb-core", path = "../carb-core", features = ["along", "bare", "blur", "carry", "menu", "page", "spread", "text_with", "trace", "write", "zoom"] }
+carb-store = { path = "../carb-store" }
+# `picture`
+carb-image = { path = "../carb-image" }
+# it packs letters
+carb-bake = { path = "../carb-bake" }
+
+[dev-dependencies]
+# for its own laws alone: an app that has no such colours is not asked for them
+carb = { package = "carb-core", path = "../carb-core", features = ["own"] }
+carb-form = { path = "../carb-form", features = ["slider"] }

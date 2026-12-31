@@ -1,0 +1,37 @@
+[package]
+name = "{name}"
+version = "0.1.0"
+edition = "2024"
+
+# What a shop and a launcher show. `page`: the window before the first frame, by day and by night. All the words: `cargo carb help toml`.
+[package.metadata.carb]
+id = "{id}"
+label = "{name}"
+code = 1
+page = ["#F4F5F8", "#15161A"]
+# files in `fonts/`: each becomes a face of this name, with the letters that the app writes and those of `fonts/set.txt`
+fonts = { TEXT = "Roboto-Regular.ttf", BOLD = "Roboto-Bold.ttf" }
+
+# It starts without a library of its own, so the harness for tests has no place in it.
+[[bin]]
+name = "{name}"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+# what of carb the app takes, each by its word: `cargo carb help parts` has them all. What has no word here weighs nothing
+carb = { path = "../../crates/carb", features = ["form"] }
+
+[dev-dependencies]
+carb-laws = { path = "../../crates/carb-laws" }
+
+[build-dependencies]
+carb-bake = { path = "../../crates/carb-bake" }
+
+[workspace]
+[profile.dev]
+opt-level = 1
+panic = "abort"
+[profile.release]
+panic = "abort"

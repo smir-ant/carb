@@ -1,0 +1,12 @@
+[package]
+name = "carb-code"
+description = "QR codes, and the bar codes of shops and parcels: read in a picture; and a QR made."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[dependencies]
+carb = { package = "carb-core", path = "../carb-core" }
+carb-kernels = { path = "../carb-kernels" }

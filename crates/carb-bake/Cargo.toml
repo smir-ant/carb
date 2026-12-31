@@ -1,0 +1,12 @@
+[package]
+name = "carb-bake"
+description = "What an app is made of besides its code, made by cargo itself before each build: letters out of its fonts, words out of `lang/`."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[dependencies]
+# it reads the letters that are packed here
+carb = { package = "carb-core", path = "../carb-core", features = ["paper"] }

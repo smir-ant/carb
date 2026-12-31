@@ -1,0 +1,6 @@
+Everything the shell takes from Android 11 and newer: library, names.
+The tool makes the libraries to link against out of this list, so a name that is not here does not link.
+
+libandroid.so ANativeWindow_fromSurface ANativeWindow_lock ANativeWindow_release ANativeWindow_setBuffersGeometry ANativeWindow_unlockAndPost
+libnativewindow.so ANativeWindow_tryAllocateBuffers
+libc.so __errno abort android_set_abort_message clock_gettime close free fsync localtime_r malloc memcmp memcpy memset open poll pthread_self read realloc rename tzset write

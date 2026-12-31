@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A place that answers a finger, and the room around it. -->
+    <style name="All">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+    </style>
+    <style name="Around" parent="All"><item name="android:visibility">gone</item></style>
+    <style name="Place" parent="All"><item name="android:background">@drawable/widget_press</item></style>
+</resources>

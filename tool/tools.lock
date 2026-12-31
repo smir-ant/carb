@@ -1,0 +1,29 @@
+# Pinned tools. A build downloads the rows of this host that it misses (curl, https only), checks the archive's sha256 and
+# unpacks it into `install`; `cargo carb fetch` brings them all at once. Rust itself is `rust-toolchain.toml`.
+
+# aapt2, zipalign, apksigner, d8
+[[tool]]
+name = "build-tools"
+version = "36.0.0"
+host = "windows-x86_64"
+url = "https://dl.google.com/android/repository/build-tools_r36_windows.zip"
+sha256 = "aa1095cb14d83e483818a748a2c06faaeb8e601561b06a356a119a1b2ca280d3"
+install = ".tools/build-tools-36.0.0"
+
+# android.jar
+[[tool]]
+name = "platform"
+version = "android-36-r2"
+host = "any"
+url = "https://dl.google.com/android/repository/platform-36_r02.zip"
+sha256 = "37607369a28c5b640b3a7998868d45898ebcb777565a0e85f9acf36f29631d2e"
+install = ".tools/platform-android-36-r2"
+
+# javac, keytool (Eclipse Temurin)
+[[tool]]
+name = "jdk"
+version = "17.0.20.1+1"
+host = "windows-x86_64"
+url = "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20.1%2B1/OpenJDK17U-jdk_x64_windows_hotspot_17.0.20.1_1.zip"
+sha256 = "e53a79c3c3d86865bd7e787903884331068e71321714ffd44f145785affc7cb0"
+install = ".tools/jdk-17.0.20.1+1"
