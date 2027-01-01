@@ -1,0 +1,9 @@
+<activity-alias android:name="carb.files.Sent" android:targetActivity="carb.rt.Main" android:exported="true">
+    <intent-filter>
+        <action android:name="android.intent.action.SEND" />
+        <action android:name="android.intent.action.SEND_MULTIPLE" />
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="{sent}" />
+    </intent-filter>
+</activity-alias>

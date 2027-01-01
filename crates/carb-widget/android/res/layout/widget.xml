@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One picture of two, for the light or for the dark: the home screen takes the one it needs, and nobody has to wake for that. Over it what
+     moves; before that the places that answer a finger, for a strip of what moves has some of the same name, and the first is found. What is thrown
+     stands at its end, as in the app: past it the system would leave it there. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/widget_picture" />
+    <include layout="@layout/widget_places" />
+    <include layout="@layout/widget_places_more" />
+    <include layout="@layout/widget_places_most" />
+    <FrameLayout android:id="@+id/moves" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+        <ListView android:id="@+id/strips" android:layout_width="match_parent" android:layout_height="match_parent" android:divider="@null" android:dividerHeight="0dp" android:listSelector="@android:color/transparent" android:scrollbars="none" android:overScrollMode="never" />
+    </FrameLayout>
+</FrameLayout>

@@ -1,0 +1,114 @@
+<!DOCTYPE html><title>{label}</title><link rel="icon" href="{icon}">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=overlays-content"><meta name="theme-color" content="{light}"><meta name="color-scheme" content="light dark">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:{light}}@media(prefers-color-scheme:dark){html,body{background:{dark}}}
+</style>
+<body><script>
+document.body.innerHTML = `<style>
+canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none;outline:0;user-select:none;-webkit-touch-callout:none}
+/*write*/textarea{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;resize:none;overflow:hidden;pointer-events:none;font-size:16px}/*.*/
+#e{position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+</style>
+<canvas id="c" tabindex="0"></canvas>/*write*/<textarea id="t" wrap="off" autocomplete="off" aria-label="{label}"></textarea>/*.*/<div id="e"></div>`;
+/*keep*/
+// What the app keeps: records of one table of the browser's own database, in any order. Other tabs are listened to before it is
+// read: what they write meanwhile has a larger key than all that is read, and waits in `early`.
+const said = q => new Promise((yes, no) => { q.onsuccess = () => yes(q.result); q.onerror = () => no(q.error) });
+const base = () => { const q = indexedDB.open("{id}", 1); q.onupgradeneeded = () => q.result.createObjectStore("facts", {autoIncrement: true}); return said(q) };
+const kept = async () => { const db = await base(), early = [], others = new BroadcastChannel("{id}"); others.onmessage = m => early.push(m);
+  const s = db.transaction("facts").objectStore("facts"), [keys, all] = await Promise.all([said(s.getAllKeys()), said(s.getAll())]);
+  return {db, keys: new Set(keys), most: keys.at(-1) ?? 0, all: new Uint8Array(await new Blob(all).arrayBuffer()), others, early} };
+/*.*/
+// a database that says nothing for ten seconds is one that cannot be read
+Promise.all([program/*keep*/, Promise.race([kept(), new Promise((_, no) => setTimeout(no, 1e4))]).catch(() => null)/*.*/]).then(([{instance: {exports: x}}/*keep*/, disk/*.*/]) => {
+  const g = c.getContext("2d", {alpha: false}), bar = document.querySelector("[name=theme-color]"), night = matchMedia("(prefers-color-scheme:dark)"), calm = matchMedia("(prefers-reduced-motion:reduce)");
+  // the only way to the memory of the program: `from` is known before the memory is taken, for a call can move it
+  const memory = (Kind, from, n) => new Kind(x.memory.buffer, from, n);
+  let asked = 0, last = 0, later, k = 0/*write*/, field = -1, comp = 0, place = ""/*.*/;
+  // one picture per refresh; at rest an event is answered at once
+  // (`now` is not later than `last`: an event of this refresh was answered already)
+  const next = now => { asked = 0; if (now > last) { paint(now){after} } else asked = requestAnimationFrame(next) };
+  // a page that nobody sees is not painted: whatever works only while it is shown is to stop
+  const paint = t => { if (document.hidden) return; last = t; now();
+    const n = x.frame(t), ms = x.wake(); c.style.cursor = ["", "text", "pointer"][x.over()]; clearTimeout(later); if (ms >= 0) later = setTimeout(news, ms);
+    for (let i = 0; i < n >> 1; i++) { const at = x.part(i), [l, t, w, h] = memory(Int32Array, x.place(), 4); g.putImageData(new ImageData(memory(Uint8ClampedArray, at, w * h * 4), w), l, t) }
+    // a frame may have shown a field, or moved it
+    /*write*/type(); /*.*/if (n) asked = requestAnimationFrame(next) };
+  const done = () => { bar.content = x.dark() ? "{dark}" : "{light}"; /*write*/clip(); if (asked) type(); /*.*/if (x.knocks()) navigator.vibrate?.(10); if (!asked) paint(performance.now()); /*keep*/save()/*.*/{after} };
+  const load = b => memory(Uint8Array, x.load(b.length), b.length).set(b);
+  /*keep*/
+  // One record at a time. The browser says when it is on the disk; other tabs of the same app then take it over.
+  let writes = 0, lasts = 0;
+  const save = () => { if (writes || !disk) return; const n = x.job(); if (n < 0) return; writes = 1;
+    const over = ok => { writes = 0; x.saved(ok); if (!ok) { setTimeout(() => { now(); done() }, 1100); /* the browser may have shut it: after a sleep, or because the person has cleared it */ disk.db.close(); base().then(db => disk.db = db, () => {}) } done() };
+    try { const b = memory(Uint8Array, x.bytes(), n >> 1).slice(), old = n & 1 ? [...disk.keys] : [], t = disk.db.transaction("facts", "readwrite", {durability: "strict"}), s = t.objectStore("facts"), key = s.add(b);
+      for (const k of old) s.delete(k);
+      t.oncomplete = () => { for (const k of old) disk.keys.delete(k); disk.keys.add(key.result); disk.others.postMessage({b, old, key: key.result, whole: n & 1}); over(1) }; t.onabort = () => over(0); t.commit();
+      if (!(n & 1) && !lasts) { lasts = 1; navigator.storage?.persist?.() } } catch { over(0) } };
+  if (disk) disk.others.onmessage = ({data: {b, old, key, whole}}) => { if (key <= disk.most) return; for (const k of old) disk.keys.delete(k); disk.keys.add(key); load(b); x.heard(whole); done() };
+  /*.*/
+  // the clock, before whatever the person does
+  const now = () => { const d = new Date; x.clock(+d, d - d.getTimezoneOffset() * 6e4) }, news = () => { now(); x.news(); done() };
+  for (const e of ["pointerdown", "pointerup", "keydown"/*write*/, "input"/*.*/]) addEventListener(e, now, true);
+  document.onvisibilitychange = () => { x.seen(!document.hidden); news() };
+  /*write*/
+  // The page's own field, unseen where the cursor is, has the same letters and the same selection: what a keyboard, an input
+  // method or the browser does to it goes to the program, and what the program says comes back.
+  const string = n => new TextDecoder("utf-16le", {ignoreBOM: true}).decode(memory(Uint8Array, x.letters(n), n * 2));
+  const letters = s => { const v = memory(Uint16Array, x.letters(s.length), s.length); for (let i = 0; i < s.length; i++) v[i] = s.charCodeAt(i); return s.length };
+  const type = () => { const n = x.text(); if (n < 0) { if (document.activeElement == t) c.focus(); field = -1; return }
+    const s = string(n), [from, at, , , left, top, high, id, sends] = memory(Int32Array, x.stands(), 9), a = Math.min(from, at), b = Math.max(from, at), way = at < from ? "backward" : "forward";
+    const other = id != field || s != t.value; if (other) { field = id; comp = 0; t.value = s; t.enterKeyHint = sends ? "done" : "enter" }
+    if ((other || !comp) && (t.selectionStart != a || t.selectionEnd != b || a != b && t.selectionDirection != way)) t.setSelectionRange(a, b, way);
+    const now = `translate(${left / k}px,${top / k}px);height:${high / k}px`; if (now != place) t.style = "transform:" + (place = now);
+    // a field that has the focus already does not bring the keyboard
+    if (x.calls()) t.blur();
+    if (document.activeElement != t) t.focus({preventScroll: true}) };
+  const tell = () => { if (field < 0) return; const back = t.selectionDirection == "backward", at = back ? t.selectionStart : t.selectionEnd;
+    x.write(letters(t.value), back ? t.selectionEnd : t.selectionStart, at, comp && Math.max(0, at - comp), comp && at); done() };
+  t.oncompositionupdate = p => { comp = p.data.length }; t.oncompositionend = () => { comp = 0; tell() }; t.oninput = tell;
+  document.addEventListener("selectionchange", () => { if (document.activeElement == t && !comp) tell() });
+  // a keyboard on glass does not name the key
+  t.onbeforeinput = p => { if (p.inputType == "insertLineBreak" && !p.isComposing && x.key(0, 0, 0)) { p.preventDefault(); done() } };
+  const clip = () => { const n = x.clip(); if (n >= 0) navigator.clipboard?.writeText(string(n)).catch(() => {}); if (n == -2) navigator.clipboard?.readText().then(s => { x.paste(letters(s)); done() }).catch(() => {}) };
+  /*.*/
+  // another screen may have other pixels for a window of the same size
+  // nobody is told of other pixels, only that these are no longer so
+  let same = {};
+  const size = () => { if (k != devicePixelRatio) { k = devicePixelRatio; same.onchange = null; same = matchMedia(`(resolution:${k}dppx)`); same.onchange = size } const w = Math.round(innerWidth * k), h = Math.round(innerHeight * k), s = getComputedStyle(e), v = visualViewport, px = p => Math.round(parseFloat(p) * k);
+    if (c.width != w || c.height != h) { c.width = w; c.height = h }
+    x.size(w, h, k * 256, k * 256, night.matches, calm.matches, px(s.paddingTop), px(s.paddingRight), Math.max(px(s.paddingBottom), Math.round((innerHeight - v.height - v.offsetTop) * k)), px(s.paddingLeft)); done() };
+  // the browser has lost the picture: all of it is painted anew, as for a window of another size
+  c.oncontextrestored = () => { x.size(1, 1, 256, 256); size() };
+  onresize = visualViewport.onresize = night.onchange = calm.onchange = size;
+  const at = (kind, p) => x.touch(kind, p.pointerId, p.clientX * k, p.clientY * k, p.timeStamp);
+  // 5: the other end of a pen
+  c.onpointerdown = p => { p.preventDefault(); const side = p.button == 2; if (p.button % 5 && !side) return;
+    if (side) at(6, p); else { c.setPointerCapture(p.pointerId); at(p.pointerType == "mouse" ? 4 + p.shiftKey : 0, p) } done() };
+  c.oncontextmenu = p => p.preventDefault();
+  c.onpointermove = p => { if (p.buttons) for (const q of p.getCoalescedEvents?.().length ? p.getCoalescedEvents() : [p]) at(2, q); if (p.pointerType == "mouse") x.mouse(1, p.clientX * k, p.clientY * k); done() };
+  c.onpointerup = p => { at(1, p); done() };
+  c.onpointercancel = p => { at(3, p); done() };
+  c.onpointerleave = () => { x.mouse(0, 0, 0); done() };
+  // two fingers on a pad come as a wheel with `Ctrl`; where nothing of ours gets larger the browser may zoom the page
+  c.addEventListener("wheel", p => { const one = k * 256 * (p.deltaMode ? 40 : 1), side = p.shiftKey && !p.deltaX;
+    if (x.wheel(p.clientX * k, p.clientY * k, (side ? p.deltaY : p.deltaX) * one, side ? 0 : p.deltaY * one, p.ctrlKey) || !p.ctrlKey) p.preventDefault(); done() }, {passive: false});
+  // Letters come through the field, and so do copy and paste; a letter with `Ctrl` is named by its place on the keyboard.
+  const row = ["Enter", "Escape", "Backspace", "Delete", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"], mac = /^(Mac|iP)/.test(navigator.platform);
+  onkeydown = p => { if (p.isComposing || p.keyCode == 229) return; let i = row.indexOf(p.key), letter = 0, command = mac ? p.metaKey : p.ctrlKey && !p.altKey;
+    if (mac && i > 1) { if (command && i > 3 && i < 8) { command = i > 5; i = 8 + i % 2 } else command = p.altKey }
+    if (i < 0/*keys*/ && (command ? !/^Key[^CXV]$/.test(p.code) : [...p.key].length > 1/*.*//*write*/ || field >= 0/*.*//*keys*/)/*.*/) return;
+    /*keys*/if (i < 0) letter = command ? p.code.charCodeAt(3) + 32 : p.key.codePointAt(0);/*.*/
+    if (x.key(i, letter, p.shiftKey | command << 1)) { p.preventDefault(); done() } };
+{parts}
+  now(); /*keep*/if (disk) load(disk.all); /*.*/x.open(/*keep*/disk ? disk.all.length : /*.*/-1); x.seen(!document.hidden); size(); news(); /*keep*/disk?.early.forEach(disk.others.onmessage);/*.*/
+});
+</script>
+<script>
+// All above and the program lie here packed: `n` bytes, two in a letter, and after a 1 one bit of the next is turned.
+const unpack = async (s, n) => { const b = new Uint16Array(s.length); let i = 0, turned = 0; for (const c of s) { const u = c.charCodeAt(0); if (u == 1) turned = 32768; else { b[i++] = u ^ turned; turned = 0 } }
+return new Response(new Blob([new Uint8Array(b.buffer, 0, n)]).stream().pipeThrough(new DecompressionStream("deflate")), {headers: {"content-type": "application/wasm"}}) };
+// Whatever of this a browser cannot do is said to the person.
+const program = unpack({wasm}).then(r => WebAssembly.instantiateStreaming(r));
+Promise.all([unpack({script}).then(r => r.text()), program]).then(([text]) => document.head.append(Object.assign(document.createElement("script"), {text})), e => { document.body.textContent = "Браузер устарел и не может открыть эту страницу. Обновите его."; throw e });
+</script></html>

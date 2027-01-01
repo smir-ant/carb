@@ -1,0 +1,23 @@
+[package]
+name = "carb-notice"
+description = "Notices of the system: now or later, with a picture, with a clock that runs down."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[dependencies]
+carb = { package = "carb-core", path = "../carb-core" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+carb-android = { path = "../carb-android" }
+carb-image = { path = "../carb-image" }
+[target.'cfg(target_os = "linux")'.dependencies]
+carb-image = { path = "../carb-image" }
+carb-linux = { path = "../carb-linux", features = ["parts"] }
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+carb-web = { path = "../carb-web" }
+[target.'cfg(windows)'.dependencies]
+carb-image = { path = "../carb-image" }
+carb-windows = { path = "../carb-windows", features = ["parts"] }

@@ -1,0 +1,16 @@
+[package]
+name = "carb-torch"
+description = "The light beside the camera of a phone."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[dependencies]
+carb = { package = "carb-core", path = "../carb-core" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+carb-android = { path = "../carb-android" }
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+carb-web = { path = "../carb-web" }

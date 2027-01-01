@@ -1,0 +1,20 @@
+[package]
+name = "carb-ink"
+description = "Something drawn by hand: with a pen that feels how hard it is pressed, with a finger, with a mouse."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[dependencies]
+carb = { package = "carb-core", path = "../carb-core", features = ["trace"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+carb-android = { path = "../carb-android" }
+[target.'cfg(target_os = "linux")'.dependencies]
+carb-linux = { path = "../carb-linux", features = ["pen"] }
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+carb-web = { path = "../carb-web" }
+[target.'cfg(windows)'.dependencies]
+carb-windows = { path = "../carb-windows", features = ["parts"] }

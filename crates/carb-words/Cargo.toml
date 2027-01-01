@@ -1,0 +1,16 @@
+[package]
+name = "carb-words"
+description = "The languages of an app: its words out of `lang/`, which language to speak, flags."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[features]
+# The list in which a person chooses the language.
+choice = ["dep:carb-form"]
+
+[dependencies]
+carb = { package = "carb-core", path = "../carb-core" }
+carb-form = { path = "../carb-form", optional = true }

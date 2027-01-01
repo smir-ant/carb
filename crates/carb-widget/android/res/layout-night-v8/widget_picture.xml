@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Of the two that are sent only this one is there: the other is not even unpacked. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/dark" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" />
+    <Chronometer android:id="@+id/dark_clock" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:maxLines="1" android:visibility="gone" />
+</FrameLayout>

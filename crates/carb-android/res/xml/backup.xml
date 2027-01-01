@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nothing leaves the phone until the owner says so. `allowBackup` in the manifest keeps it out of the cloud, but since
+     Android 12 not from being carried over to another phone: that is here. Where one place is named, only that one goes, and
+     there is no file of this name. -->
+<data-extraction-rules><device-transfer><include domain="file" path="nothing" /></device-transfer></data-extraction-rules>

@@ -1,0 +1,14 @@
+[package]
+name = "carb-form"
+description = "What people choose and set with: squares, circles, switches, lists that open, segments, chips, a slider."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[features]
+slider = ["carb/along"]
+
+[dependencies]
+carb = { package = "carb-core", path = "../carb-core", features = ["text_with"] }

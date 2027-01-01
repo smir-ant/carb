@@ -1,0 +1,9 @@
+# What the library finds by its name; everything else R8 may rename, join or drop. What the manifest names is kept by the
+# rules aapt2 writes.
+# all of them, called or not: the library names each one when it is loaded, and one that is not there ends the app
+-keepclasseswithmembers class !carb.rt.Rust,** { native <methods>; }
+# `says` and `save` go with the apps that write and that keep something, `Away.news` with those that have parts: the tool names them
+-keep class carb.rt.Rust { native int on(...); native void hears(...); native int window(...); }
+-keepclasseswithmembers class !carb.rt.Away,** { @carb.rt.Called <methods>; }
+-allowaccessmodification
+-repackageclasses ''

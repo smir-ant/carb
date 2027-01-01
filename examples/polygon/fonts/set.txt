@@ -1,0 +1,5 @@
+# Letters a person can type here: a range `a-z` or the letters themselves. Any other is shown as an empty box. Those of the
+# app's own words need not be here: whoever builds it finds them.
+!-~
+А-я Ё ё
+« » „ “ ” ‘ ’ – — … • · × ° № ₽ € § ±

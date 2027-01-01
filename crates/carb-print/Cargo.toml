@@ -1,0 +1,24 @@
+[package]
+name = "carb-print"
+description = "A screen of the app on paper: the print window of the system, and pages as a file (PDF)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[dependencies]
+carb = { package = "carb-core", path = "../carb-core", features = ["paper"] }
+carb-image = { path = "../carb-image" }
+
+[dev-dependencies]
+carb-laws = { path = "../carb-laws" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+carb-android = { path = "../carb-android" }
+[target.'cfg(target_os = "linux")'.dependencies]
+carb-linux = { path = "../carb-linux", features = ["parts"] }
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+carb-web = { path = "../carb-web" }
+[target.'cfg(windows)'.dependencies]
+carb-windows = { path = "../carb-windows", features = ["parts"] }

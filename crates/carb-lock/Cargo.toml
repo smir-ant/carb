@@ -1,0 +1,18 @@
+[package]
+name = "carb-lock"
+description = "Is it the owner? A finger, a face or the code of the screen."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[dependencies]
+carb = { package = "carb-core", path = "../carb-core" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+carb-android = { path = "../carb-android" }
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+carb-web = { path = "../carb-web" }
+[target.'cfg(windows)'.dependencies]
+carb-windows = { path = "../carb-windows", features = ["parts"] }

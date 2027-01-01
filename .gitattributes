@@ -1,0 +1,26 @@
+* text=auto eol=lf
+# cmd.exe parses LF-only batch files unreliably
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.jar binary
+*.apk binary
+*.aab binary
+*.dex binary
+*.so binary
+*.wasm binary
+*.exe binary
+*.dll binary
+*.zip binary
+*.gz binary
+*.br binary
+*.keystore binary
+*.jks binary
+*.carb binary
+*.tape binary

@@ -1,0 +1,177 @@
+# All of carb under one name. Each part is a crate of its own, which sees of the others only what they give to everybody; what is not named
+# here by an app is not even compiled for it: no byte, no permission.
+[package]
+name = "carb"
+version.workspace = true
+description = "Apps in plain Rust, one source for Android, the web, Windows and Linux: small, fast, and what can panic does not link."
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+keywords = ["gui", "ui", "android", "wasm", "no-std"]
+categories = ["gui", "no-std"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+# What there is: an app names a word here, `carb = { version = "…", features = ["camera", "notice"] }`, and has it as `carb::camera`.
+[features]
+# ---- what the system has, and what an app is made of ----
+# What machine this is, and how it is just now: its battery, its network, the room on its disk.
+about = ["dep:carb-about"]
+# The screen does not go dark while the app shows something that is to be looked at.
+awake = ["dep:carb-awake"]
+# The screen as bright as what it shows needs.
+bright = ["dep:carb-bright"]
+# The motor of a phone.
+buzz = ["dep:carb-buzz"]
+# Something for the calendar that the person has.
+calendar = ["dep:carb-calendar"]
+# What the camera sees, in the app's own window.
+camera = ["dep:carb-camera"]
+# QR codes, and the bar codes of shops and parcels: read in a picture; and a QR made.
+code = ["dep:carb-code"]
+# The app as a small window over all others.
+corner = ["dep:carb-corner"]
+# Files of the person: only those the person gives, and a place the person chooses for ours.
+files = ["dep:carb-files"]
+# What people choose and set with: squares, circles, switches, lists that open, segments, chips, a slider.
+form = ["dep:carb-form"]
+# A slider, of `form`.
+slider = ["form", "carb-form/slider"]
+# The app over the whole screen, without the bars of the system.
+full = ["dep:carb-full"]
+# Pictures: from files, whatever stands in them, and into files.
+image = ["dep:carb-image"]
+# Something drawn by hand: with a pen that feels how hard it is pressed, with a finger, with a mouse.
+ink = ["dep:carb-ink"]
+# An address that opens the app: `polygon:note`.
+link = ["dep:carb-link"]
+# Is it the owner? A finger, a face or the code of the screen.
+lock = ["dep:carb-lock"]
+# The app begins when the person logs in to the computer.
+login = ["dep:carb-login"]
+# What the microphone hears: how loud it is, and a recording.
+mic = ["dep:carb-mic"]
+# A tag held to a phone: what it says, and what is to be written on it.
+nfc = ["dep:carb-nfc"]
+# Notices of the system: now or later, with a picture, with a clock that runs down.
+notice = ["dep:carb-notice"]
+# A gamepad: two sticks, two triggers and its buttons.
+pad = ["dep:carb-pad"]
+# One person out of those the owner knows, by the owner's choice.
+people = ["dep:carb-people"]
+# Where the machine is.
+place = ["dep:carb-place"]
+# Music and films, as the system plays them.
+play = ["dep:carb-play"]
+# A screen of the app on paper: the print window of the system, and pages as a file (PDF).
+print = ["dep:carb-print"]
+# A password, a key, a token: what only this app of this person may read.
+secret = ["dep:carb-secret"]
+# How a phone is held and moved, and how light it is around it.
+sense = ["dep:carb-sense"]
+# Out of the app: the system's own sheet for a text or a file, and the program an address is for.
+share = ["dep:carb-share"]
+# What a long press on the icon of the app offers.
+shortcut = ["dep:carb-shortcut"]
+# Sounds that an app has or makes itself.
+sound = ["dep:carb-sound"]
+# How many steps the person has made.
+steps = ["dep:carb-steps"]
+# What an app keeps between its runs: tables, and whatever is put into one is on the disk by itself.
+store = ["dep:carb-store"]
+# A button of the app in the shade of Android, among those for the light and the net.
+tile = ["dep:carb-tile"]
+# The light beside the camera of a phone.
+torch = ["dep:carb-torch"]
+# A sign beside the clock of a computer: the window is closed, and the app goes on.
+tray = ["dep:carb-tray"]
+# The page stands upright or lies on its side, whatever way the phone is held.
+turn = ["dep:carb-turn"]
+# Nobody takes a picture of what the window shows.
+veil = ["dep:carb-veil"]
+# A screen of the app on the home screen of a phone.
+widget = ["dep:carb-widget"]
+# The languages of an app: its words out of `lang/`, which language to speak, flags.
+words = ["dep:carb-words"]
+# The list in which a person chooses the language, of `words`.
+choice = ["words", "carb-words/choice"]
+# ---- what a screen can do besides ----
+# Seen through it is what lies below, as through frosted glass.
+blur = ["carb-core/blur"]
+# A field to write in.
+write = ["carb-core/write"]
+# The letters of a keyboard come to `App::key`, also where nothing is written.
+keys = ["carb-core/keys"]
+# Pages over pages, and what they hide sleeps.
+page = ["carb-core/page"]
+# Two quick taps, and one that is held: `double`, `hold`.
+hands = ["carb-core/hands"]
+# What a finger that is held can choose from.
+menu = ["carb-core/menu"]
+# A thing goes with the finger to another place: `carry`, `takes`, `sorts`.
+carry = ["carb-core/carry"]
+# Two fingers make something larger.
+zoom = ["carb-core/zoom"]
+# What a row has left over goes between what is in it.
+spread = ["carb-core/spread"]
+# `Role::Own`: colours of the app's own, as many as it likes.
+own = ["carb-core/own"]
+# A text by a function that remembers something.
+text_with = ["carb-core/text_with"]
+# What a finger moves along a line.
+along = ["carb-core/along"]
+# What a finger draws on.
+trace = ["carb-core/trace"]
+# ---- for a part of one's own ----
+# Something works only while the screen shows it (`Shown`, `May`).
+shown = ["carb-core/shown"]
+# What is drawn may go to paper as it is, and not as points.
+paper = ["carb-core/paper"]
+# A window may lie over another app (`Env::bare`).
+bare = ["carb-core/bare"]
+# For our own checks: the app plays by itself, and its pictures are one number on every system.
+proof = ["carb-shell/proof"]
+
+[dependencies]
+carb-core = { path = "../carb-core" }
+carb-shell = { path = "../carb-shell" }
+carb-about = { path = "../carb-about", optional = true }
+carb-awake = { path = "../carb-awake", optional = true }
+carb-bright = { path = "../carb-bright", optional = true }
+carb-buzz = { path = "../carb-buzz", optional = true }
+carb-calendar = { path = "../carb-calendar", optional = true }
+carb-camera = { path = "../carb-camera", optional = true }
+carb-code = { path = "../carb-code", optional = true }
+carb-corner = { path = "../carb-corner", optional = true }
+carb-files = { path = "../carb-files", optional = true }
+carb-form = { path = "../carb-form", optional = true }
+carb-full = { path = "../carb-full", optional = true }
+carb-image = { path = "../carb-image", optional = true }
+carb-ink = { path = "../carb-ink", optional = true }
+carb-link = { path = "../carb-link", optional = true }
+carb-lock = { path = "../carb-lock", optional = true }
+carb-login = { path = "../carb-login", optional = true }
+carb-mic = { path = "../carb-mic", optional = true }
+carb-nfc = { path = "../carb-nfc", optional = true }
+carb-notice = { path = "../carb-notice", optional = true }
+carb-pad = { path = "../carb-pad", optional = true }
+carb-people = { path = "../carb-people", optional = true }
+carb-place = { path = "../carb-place", optional = true }
+carb-play = { path = "../carb-play", optional = true }
+carb-print = { path = "../carb-print", optional = true }
+carb-secret = { path = "../carb-secret", optional = true }
+carb-sense = { path = "../carb-sense", optional = true }
+carb-share = { path = "../carb-share", optional = true }
+carb-shortcut = { path = "../carb-shortcut", optional = true }
+carb-sound = { path = "../carb-sound", optional = true }
+carb-steps = { path = "../carb-steps", optional = true }
+carb-store = { path = "../carb-store", optional = true }
+carb-tile = { path = "../carb-tile", optional = true }
+carb-torch = { path = "../carb-torch", optional = true }
+carb-tray = { path = "../carb-tray", optional = true }
+carb-turn = { path = "../carb-turn", optional = true }
+carb-veil = { path = "../carb-veil", optional = true }
+carb-widget = { path = "../carb-widget", optional = true }
+carb-words = { path = "../carb-words", optional = true }

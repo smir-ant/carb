@@ -1,0 +1,14 @@
+[package]
+name = "carb-tile"
+description = "A button of the app in the shade of Android, among those for the light and the net."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[dependencies]
+carb = { package = "carb-core", path = "../carb-core" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+carb-android = { path = "../carb-android" }

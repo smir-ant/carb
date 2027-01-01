@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Places that answer a finger, there from the beginning: Android 11 lets nothing that is added to a strip answer one, and what is
+     added to a widget anew with each picture loses the finger that lies on it. The room around each puts it where it is. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout style="@style/Around" android:id="@+id/around00"><FrameLayout style="@style/Place" android:id="@+id/place00" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around01"><FrameLayout style="@style/Place" android:id="@+id/place01" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around02"><FrameLayout style="@style/Place" android:id="@+id/place02" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around03"><FrameLayout style="@style/Place" android:id="@+id/place03" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around04"><FrameLayout style="@style/Place" android:id="@+id/place04" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around05"><FrameLayout style="@style/Place" android:id="@+id/place05" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around06"><FrameLayout style="@style/Place" android:id="@+id/place06" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around07"><FrameLayout style="@style/Place" android:id="@+id/place07" /></FrameLayout>
+</merge>

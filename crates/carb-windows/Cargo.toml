@@ -1,0 +1,26 @@
+[package]
+name = "carb-windows"
+description = "The Windows shell: one window, painted by the processor. Only the system's own libraries."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[features]
+proof = ["carb/proof"]
+# What a part of the system needs of the shell; an app without parts has nothing of it.
+parts = []
+# What works only if the person lets it, by a switch of the system.
+may = ["parts", "carb/shown"]
+# The window over the whole screen (`carb-full`).
+full = ["parts", "carb-desk/full"]
+# The window small and over all others (`carb-corner`).
+corner = ["parts", "carb-desk/corner"]
+
+[target.'cfg(windows)'.dependencies]
+carb = { package = "carb-core", path = "../carb-core" }
+carb-desk = { path = "../carb-desk" }
+carb-store = { path = "../carb-store", default-features = false }
+[target.'cfg(windows)'.dev-dependencies]
+carb-laws = { path = "../carb-laws" }

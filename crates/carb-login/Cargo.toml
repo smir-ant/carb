@@ -1,0 +1,18 @@
+[package]
+name = "carb-login"
+description = "The app begins when the person logs in to the computer."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[dependencies]
+carb = { package = "carb-core", path = "../carb-core" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+carb-linux = { path = "../carb-linux", features = ["parts"] }
+[target.'cfg(windows)'.dependencies]
+carb-windows = { path = "../carb-windows", features = ["parts"] }
+[target.'cfg(windows)'.dev-dependencies]
+carb-windows = { path = "../carb-windows", features = ["parts", "proof"] }

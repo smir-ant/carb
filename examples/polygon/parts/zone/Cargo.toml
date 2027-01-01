@@ -1,0 +1,16 @@
+# A part of one's own: a folder in the project, say `parts/zone`. The app names it as it names any other,
+# `zone = { path = "parts/zone" }`, and `cargo carb` brings along what lies in `android/` and `web.js`.
+[package]
+name = "zone"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+carb = { path = "../../../../crates/carb" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+carb-android = { path = "../../../../crates/carb-android" }
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+carb-web = { path = "../../../../crates/carb-web" }
+[target.'cfg(windows)'.dependencies]
+carb-windows = { path = "../../../../crates/carb-windows", features = ["parts"] }

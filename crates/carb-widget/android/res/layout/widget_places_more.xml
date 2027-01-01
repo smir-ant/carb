@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout style="@style/Around" android:id="@+id/around08"><FrameLayout style="@style/Place" android:id="@+id/place08" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around09"><FrameLayout style="@style/Place" android:id="@+id/place09" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around10"><FrameLayout style="@style/Place" android:id="@+id/place10" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around11"><FrameLayout style="@style/Place" android:id="@+id/place11" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around12"><FrameLayout style="@style/Place" android:id="@+id/place12" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around13"><FrameLayout style="@style/Place" android:id="@+id/place13" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around14"><FrameLayout style="@style/Place" android:id="@+id/place14" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around15"><FrameLayout style="@style/Place" android:id="@+id/place15" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around16"><FrameLayout style="@style/Place" android:id="@+id/place16" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around17"><FrameLayout style="@style/Place" android:id="@+id/place17" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around18"><FrameLayout style="@style/Place" android:id="@+id/place18" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around19"><FrameLayout style="@style/Place" android:id="@+id/place19" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around20"><FrameLayout style="@style/Place" android:id="@+id/place20" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around21"><FrameLayout style="@style/Place" android:id="@+id/place21" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around22"><FrameLayout style="@style/Place" android:id="@+id/place22" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around23"><FrameLayout style="@style/Place" android:id="@+id/place23" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around24"><FrameLayout style="@style/Place" android:id="@+id/place24" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around25"><FrameLayout style="@style/Place" android:id="@+id/place25" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around26"><FrameLayout style="@style/Place" android:id="@+id/place26" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around27"><FrameLayout style="@style/Place" android:id="@+id/place27" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around28"><FrameLayout style="@style/Place" android:id="@+id/place28" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around29"><FrameLayout style="@style/Place" android:id="@+id/place29" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around30"><FrameLayout style="@style/Place" android:id="@+id/place30" /></FrameLayout>
+    <FrameLayout style="@style/Around" android:id="@+id/around31"><FrameLayout style="@style/Place" android:id="@+id/place31" /></FrameLayout>
+</merge>

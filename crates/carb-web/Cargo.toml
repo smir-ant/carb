@@ -1,0 +1,15 @@
+[package]
+name = "carb-web"
+description = "The browser shell: one HTML file with the program inside."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[features]
+proof = ["carb/proof"]
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+carb = { package = "carb-core", path = "../carb-core" }
+carb-store = { path = "../carb-store", default-features = false }

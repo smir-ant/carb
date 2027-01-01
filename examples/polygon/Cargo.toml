@@ -1,0 +1,47 @@
+# The polygon: what carb can do, all of it, to try with one's own hands and in the living systems. Not for a shop: it takes
+# every part there is, so its size says nothing of an app that takes what it needs.
+[package]
+name = "polygon"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+
+[package.metadata.carb]
+id = "app.ordo.probe.polygon"
+label = "polygon"
+code = 1
+page = ["#F4F5F8", "#15161A"]
+fonts = { TEXT = "../../../tool/new/fonts/Roboto-Regular.ttf", BOLD = "../../../tool/new/fonts/Roboto-Bold.ttf" }
+# Spoken where the app has not the language of the person.
+language = "en"
+# It has a timer: Android lets such an app be on time.
+exact = true
+# What other apps may send here.
+files = { sent = ["image/*", "text/plain"] }
+# The first word of the addresses that open it: `polygon:…`.
+link = { scheme = ["polygon"] }
+widget = { cells = [3, 2], least = [1, 1], most = [5, 5] }
+
+[[bin]]
+name = "polygon"
+path = "src/main.rs"
+test = false
+bench = false
+
+[features]
+proof = ["carb/proof"]
+
+[dependencies]
+carb = { path = "../../crates/carb", features = [
+    "about", "awake", "blur", "bright", "buzz", "calendar", "camera", "carry", "choice", "code", "corner", "files", "full", "image", "ink",
+    "link", "lock", "login", "menu", "mic", "nfc", "notice", "own", "pad", "page", "people", "place", "play", "print", "secret", "sense",
+    "share", "shortcut", "slider", "sound", "spread", "steps", "store", "tile", "torch", "tray", "turn", "veil", "widget", "write", "zoom",
+] }
+# a part of its own, that carb has nothing of: `cargo carb help own` shows it
+zone = { path = "parts/zone" }
+
+[dev-dependencies]
+carb-laws = { path = "../../crates/carb-laws" }
+
+[build-dependencies]
+carb-bake = { path = "../../crates/carb-bake" }

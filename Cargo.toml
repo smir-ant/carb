@@ -1,0 +1,20 @@
+# carb and the apps built on it.
+[workspace]
+resolver = "3"
+members = ["crates/*", "examples/*", "tool"]
+
+[workspace.package]
+version = "1.0.0-alpha.2"
+edition = "2024"
+rust-version = "1.99"
+repository = "https://github.com/smir-ant/carb"
+license = "MPL-2.0"
+
+# How an app is built that ships, `cargo carb` says itself: `RELEASE` in `tool/src/lib.rs`.
+[profile.release]
+panic = "abort"
+# What cargo would keep to build a part of a crate anew saves no time here, and fills the disk with tens of gigabytes.
+[profile.dev]
+opt-level = 1
+panic = "abort"
+incremental = false

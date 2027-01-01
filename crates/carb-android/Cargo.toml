@@ -1,0 +1,13 @@
+[package]
+name = "carb-android"
+description = "The Android shell: fingers, keys and the window's surface. Only libandroid, liblog and libc of the system."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+carb = { package = "carb-core", path = "../carb-core" }
+carb-posix = { path = "../carb-posix" }
+carb-store = { path = "../carb-store", default-features = false }

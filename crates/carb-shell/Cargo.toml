@@ -1,0 +1,23 @@
+[package]
+name = "carb-shell"
+description = "The shell of whatever system the app is built for: `carb_shell::main!(start)`."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[features]
+# Every shell plays `carb::proof::play` and says the number instead of showing a window.
+proof = ["carb-linux/proof", "carb-web/proof", "carb-windows/proof"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+carb-android = { path = "../carb-android" }
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+carb-web = { path = "../carb-web" }
+[target.'cfg(target_os = "linux")'.dependencies]
+carb-linux = { path = "../carb-linux" }
+[target.'cfg(windows)'.dependencies]
+carb-windows = { path = "../carb-windows" }
+[target.'cfg(target_os = "none")'.dependencies]
+carb-proof = { path = "../carb-proof" }

@@ -1,0 +1,29 @@
+[package]
+name = "carb-linux"
+description = "The Linux shell: a window by the words of the desktop itself. Nothing of the system but its kernel is needed, so one file runs on every Linux there is."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[features]
+proof = ["carb/proof"]
+# What a part of the system needs of the shell; an app without parts has nothing of it.
+parts = []
+# Files that are dropped onto the window.
+drops = ["parts"]
+# The window is closed, and the program goes on.
+stays = ["parts"]
+# How hard a pen is pressed (`carb-ink`).
+pen = ["parts"]
+# The window over the whole screen (`carb-full`).
+full = ["parts", "carb-desk/full"]
+# The window small and over all others (`carb-corner`).
+corner = ["parts", "carb-desk/corner"]
+
+[target.'cfg(target_os = "linux")'.dependencies]
+carb = { package = "carb-core", path = "../carb-core" }
+carb-desk = { path = "../carb-desk" }
+carb-posix = { path = "../carb-posix" }
+carb-store = { path = "../carb-store", default-features = false }

@@ -1,0 +1,13 @@
+# The painter's hot loops. The only crate of the picture path with `unsafe`: one line, in the `kernel!` macro.
+[package]
+name = "carb-kernels"
+version.workspace = true
+description = "Pixel loops of the carb painter: one source for NEON, SSE2 and wasm, the same bytes everywhere."
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[features]
+# The self-check as a function, for `proof` of `carb`: a phone and a browser run it too.
+proof = []
